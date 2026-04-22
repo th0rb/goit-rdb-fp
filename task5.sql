@@ -1,0 +1,17 @@
+DROP FUNCTION IF EXISTS fn_years_diff;
+
+DELIMITER //
+
+CREATE FUNCTION fn_years_diff(t_year YEAR)
+RETURNS INT
+DETERMINISTIC 
+NO SQL
+BEGIN
+    DECLARE result INT;
+    SET result = TIMESTAMPDIFF(YEAR, CONCAT(t_year, '-01-01'), CURDATE());
+    RETURN result;
+END //
+
+DELIMITER ;
+
+SELECT fn_years_diff(1980);
